@@ -16,6 +16,11 @@ Simple optional types with basic helpers and converters
 [![Nuget](https://img.shields.io/nuget/v/AInq.Optional.Async)](https://www.nuget.org/packages/AInq.Optional.Async/)
 **AInq.Optional.Async** - Async helpers and extensions
 
+## New in 5.0
+
+- Remove Maybe LINQ aliases, deprecated in 4.3
+- `Try<T>` and `Either<TLeft, TRight>` can be used as `Union` (.net11 only)
+
 ## New in 4.3
 
 Some Maybe LINQ extensions renamed to avoid ambiguity with other libs with similar functions. Current method names saved 
