@@ -12,13 +12,64 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+using System.Runtime.CompilerServices;
+
 namespace AInq.Optional;
 
 /// <summary> Value-either-value type </summary>
 /// <typeparam name="TLeft"> Left value type </typeparam>
 /// <typeparam name="TRight"> Right value type </typeparam>
+#if NET11_0_OR_GREATER
+[Union]
+public closed class Either<TLeft, TRight> : IEquatable<Either<TLeft, TRight>>, Either<TLeft, TRight>.IUnionMembers
+#else
 public abstract class Either<TLeft, TRight> : IEquatable<Either<TLeft, TRight>>
+#endif
 {
+#if NET11_0_OR_GREATER
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
+
+    public interface IUnionMembers
+    {
+        object? Value { get; }
+
+        static Either<TLeft, TRight> Create(TLeft value)
+            => FromLeft(value);
+
+        static Either<TLeft, TRight> Create(TRight value)
+            => FromRight(value);
+
+        bool TryGetValue(out TLeft value);
+        bool TryGetValue(out TRight value);
+    }
+
+    object? IUnionMembers.Value => IsLeft() ? GetLeft() : GetRight();
+
+    bool IUnionMembers.TryGetValue(out TLeft value)
+    {
+        if (IsLeft())
+        {
+            value = GetLeft();
+            return true;
+        }
+        value = default!;
+        return false;
+    }
+
+    bool IUnionMembers.TryGetValue(out TRight value)
+    {
+        if (IsLeft())
+        {
+            value = default!;
+            return false;
+        }
+        value = GetRight();
+        return true;
+    }
+
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
+#endif
+
     /// <summary> Check if item contains left value </summary>
     [PublicAPI]
     public bool HasLeft => IsLeft();

@@ -12,14 +12,64 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+using System.Runtime.CompilerServices;
 using System.Runtime.ExceptionServices;
 
 namespace AInq.Optional;
 
 /// <summary> Value-or-error type </summary>
 /// <typeparam name="T"> Value type </typeparam>
+
+#if NET11_0_OR_GREATER
+[Union]
+public closed class Try<T> : IEquatable<Try<T>>, IEquatable<T>, Try<T>.IUnionMembers
+#else
 public abstract class Try<T> : IEquatable<Try<T>>, IEquatable<T>
+#endif
 {
+#if NET11_0_OR_GREATER
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
+
+    public interface IUnionMembers
+    {
+        object? Value { get; }
+
+        static Try<T> Create(T value)
+            => FromValue(value);
+
+        static Try<T> Create(Exception value)
+            => FromError(value);
+
+        bool TryGetValue(out T value);
+        bool TryGetValue(out Exception value);
+    }
+
+    object? IUnionMembers.Value => IsSuccess() ? GetValue() : Error;
+
+    bool IUnionMembers.TryGetValue(out T value)
+    {
+        if (IsSuccess())
+        {
+            value = GetValue();
+            return true;
+        }
+        value = default!;
+        return false;
+    }
+
+    bool IUnionMembers.TryGetValue(out Exception value)
+    {
+        if (IsSuccess())
+        {
+            value = null!;
+            return false;
+        }
+        value = Error!;
+        return true;
+    }
+
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
+#endif
     /// <summary> Check if item is success </summary>
     [PublicAPI]
     public bool Success => IsSuccess();
