@@ -44,7 +44,7 @@ public static partial class Try
         {
             _ = @try ?? throw new ArgumentNullException(nameof(@try));
             _ = selector ?? throw new ArgumentNullException(nameof(selector));
-            return !@try.Success ? Try<TResult>.ConvertError(@try) : Result(selector, @try.Value);
+            return @try.Success ? Result(selector, @try.Value) : Try<TResult>.ConvertError(@try);
         }
 
         /// <inheritdoc cref="Select{T,TResult}(Try{T},Func{T,TResult})" />
@@ -53,7 +53,7 @@ public static partial class Try
         {
             _ = @try ?? throw new ArgumentNullException(nameof(@try));
             _ = selector ?? throw new ArgumentNullException(nameof(selector));
-            return !@try.Success ? Try<TResult>.ConvertError(@try) : Result(selector, @try.Value).Unwrap();
+            return @try.Success ? Result(selector, @try.Value).Unwrap() : Try<TResult>.ConvertError(@try);
         }
 
 #endregion
