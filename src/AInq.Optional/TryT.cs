@@ -12,7 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#if NET11_0_OR_GREATER
 using System.Runtime.CompilerServices;
+#endif
 using System.Runtime.ExceptionServices;
 
 namespace AInq.Optional;
@@ -28,7 +30,7 @@ public abstract class Try<T> : IEquatable<Try<T>>, IEquatable<T>
 #endif
 {
 #if NET11_0_OR_GREATER
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
+#pragma warning disable CS1591
 
     public interface IUnionMembers
     {
@@ -68,7 +70,7 @@ public abstract class Try<T> : IEquatable<Try<T>>, IEquatable<T>
         return true;
     }
 
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
+#pragma warning restore CS1591
 #endif
     /// <summary> Check if item is success </summary>
     [PublicAPI]
